@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 type Paper = {
@@ -314,7 +314,7 @@ function App() {
               />
               <button onClick={addNote}>Add Note</button>
 
-              {notes.map((n, i) => (
+              {notes.map((n: string , i: number)=>(
                 <p className="note" key={i}>{n}</p>
               ))}
             </div>
@@ -328,7 +328,7 @@ function App() {
                 </div>
               )}
 
-              {papers.map((paper) => (
+            {papers.map((paper :Paper) =>
                 <article className="paper-card" key={paper.id}>
                   <h3>{paper.title}</h3>
                   <p className="muted">{paper.authors}</p>
@@ -338,10 +338,12 @@ function App() {
                     <button onClick={() => setSelected(paper)}>Read Paper</button>
                     <button onClick={() => savePaper(paper)}>☆ Save</button>
                   </div>
-                </article>
-              ))}
+                </article>                                                                                                                                   
+              )}
+
+
             </div>
-          )}
+  )}   
         </section>
       </main>
 
