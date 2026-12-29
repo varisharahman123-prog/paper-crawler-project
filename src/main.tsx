@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect , useStae} from ""
 import { createRoot } from "react-dom/client";
 
 type Paper = {
   id: string;
   title: string;
-  authors: string;
+  authors: string[];
   summary: string;
   published: string;
 };
@@ -174,8 +174,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:8787/api/search?q=${encodeURIComponent(query.trim())}`
-      );
+        `https://paper-crawler-964m.onrender.com  );
 
       if (!response.ok) throw new Error("Search failed");
 
@@ -339,11 +338,11 @@ function App() {
                     <button onClick={() => savePaper(paper)}>☆ Save</button>
                   </div>
                 </article>                                                                                                                                   
-              )}
+          ))}
 
 
             </div>
-  )}   
+  ))}   
         </section>
       </main>
 
